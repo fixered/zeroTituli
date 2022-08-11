@@ -1,0 +1,133 @@
+[
+    {
+        "iconUrl": "https://www.animeunity.so/apple-touch-icon.png",
+        "fileHash": "sha256-e96ffc01ef78dd3b702a4404375ebce0bad590205a1ea5f99a8d19c5aa7e8c47",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/fixered/zeroTituli",
+        "fileSize": 190988,
+        "status": 1,
+        "language": "it",
+        "authors": [
+            "doGior"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "Anime",
+            "OVA"
+        ],
+        "version": 26,
+        "internalName": "AnimeUnity",
+        "description": "Anime from AnimeUnity",
+        "url": "https://raw.githubusercontent.com/fixered/zeroTituli/builds/AnimeUnity.cs3",
+        "name": "AnimeUnity"
+    },
+    {
+        "iconUrl": "https://statics1.tcxru135mdqf.ru/img/fc/favicon_32.png",
+        "fileHash": "sha256-c85f4b113f4747482360d5275d29b9eaa680858b22892a197d9c5de6c5a2be0f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/fixered/zeroTituli",
+        "fileSize": 93176,
+        "status": 1,
+        "language": "it",
+        "authors": [
+            "fixered"
+        ],
+        "tvTypes": [
+            "Live"
+        ],
+        "version": 7,
+        "internalName": "FCTV33",
+        "description": "Partite delle squadre e delle competizioni principali da FCTV33.",
+        "url": "https://raw.githubusercontent.com/fixered/zeroTituli/builds/FCTV33.cs3",
+        "name": "FCTV33"
+    },
+    {
+        "iconUrl": "https://logowiki.net/wp-content/uploads/imgp/Hattrick-Logo-1-5512.jpg",
+        "fileHash": "sha256-18391fc739ec1e1ff19f60006b11935aa310c5efd36136d4256478fe8812def5",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/fixered/zeroTituli",
+        "fileSize": 116637,
+        "status": 1,
+        "language": "it",
+        "authors": [
+            "fixered"
+        ],
+        "tvTypes": [
+            "Live"
+        ],
+        "version": 29,
+        "internalName": "Hattrick",
+        "description": "Live streams from Hattrick.",
+        "url": "https://raw.githubusercontent.com/fixered/zeroTituli/builds/Hattrick.cs3",
+        "name": "Hattrick"
+    },
+    {
+        "iconUrl": "https://static3.mediasetplay.mediaset.it/static/images/mplay-logo-organization-v2.png",
+        "fileHash": "sha256-ed772e3e6beb579e9dd4a55b44563803d440ae4a73b2aec5b384f4c26c86f248",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/fixered/zeroTituli",
+        "fileSize": 148067,
+        "status": 1,
+        "language": "it",
+        "authors": [
+            "fixered"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Documentary",
+            "Cartoon",
+            "Live"
+        ],
+        "version": 8,
+        "internalName": "MediasetInfinity",
+        "description": "Mediaset Infinity: catalogo, dirette TV e serie con le stagioni.",
+        "url": "https://raw.githubusercontent.com/fixered/zeroTituli/builds/MediasetInfinity.cs3",
+        "name": "MediasetInfinity"
+    },
+    {
+        "iconUrl": "https://streamingunity.cc/apple-touch-icon.png?v=2",
+        "fileHash": "sha256-67ecd1199cce47409826438a2ff3f95edaeb251d679213cb645587ab0bc70cfb",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/fixered/zeroTituli",
+        "fileSize": 127935,
+        "status": 1,
+        "language": "it",
+        "authors": [
+            "doGior",
+            "fixered"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Documentary",
+            "Cartoon"
+        ],
+        "version": 5,
+        "internalName": "StreamingCommunity",
+        "description": "Film e serie da StreamingCommunity, con il dominio corrente trovato da solo.",
+        "url": "https://raw.githubusercontent.com/fixered/zeroTituli/builds/StreamingCommunity.cs3",
+        "name": "StreamingCommunity"
+    },
+    {
+        "iconUrl": "https://vixsrc.to/favicon.ico",
+        "fileHash": "sha256-7c3b90cf1f34b4a342fa7587ec4af3abbfe0a284dc1cf8bf5980136887caead7",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/fixered/zeroTituli",
+        "fileSize": 103902,
+        "status": 1,
+        "language": "it",
+        "authors": [
+            "fixered"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie"
+        ],
+        "version": 1,
+        "internalName": "VixSrc",
+        "description": "Film e serie da VixSrc (vixsrc.to), con schede e ricerca da TMDb.",
+        "url": "https://raw.githubusercontent.com/fixered/zeroTituli/builds/VixSrc.cs3",
+        "name": "VixSrc"
+    }
+]
