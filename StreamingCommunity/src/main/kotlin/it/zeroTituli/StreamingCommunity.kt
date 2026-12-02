@@ -33,6 +33,8 @@ import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.newExtractorLink
 import it.zeroTituli.shared.LocalProxy
+import it.zeroTituli.shared.VixSrc
+import it.zeroTituli.shared.VixSrcExtractor
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.jsoup.Jsoup
@@ -404,12 +406,11 @@ class StreamingCommunity(
         }
 
         runCatching {
-            val vixsrcUrl = if (loadData.type == "movie") {
-                "https://vixsrc.to/movie/${loadData.tmdbId}"
-            } else {
-                "https://vixsrc.to/tv/${loadData.tmdbId}/${loadData.seasonNumber}/${loadData.episodeNumber}"
-            }
-            VixSrcExtractor().getUrl(vixsrcUrl, "https://vixsrc.to/", subtitleCallback) { found += it }
+            val tmdbId = loadData.tmdbId ?: return@runCatching
+            val vixsrcUrl = VixSrc.embedUrl(
+                loadData.type, tmdbId, loadData.seasonNumber, loadData.episodeNumber
+            )
+            VixSrcExtractor().getUrl(vixsrcUrl, null, subtitleCallback) { found += it }
         }
 
         if (found.isEmpty()) return false

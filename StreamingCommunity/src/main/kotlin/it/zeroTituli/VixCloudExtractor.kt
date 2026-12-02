@@ -7,6 +7,7 @@ import com.lagradost.cloudstream3.utils.ExtractorApi
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.newExtractorLink
+import it.zeroTituli.shared.VixScript
 import org.json.JSONObject
 
 /**
@@ -72,27 +73,4 @@ class VixCloudExtractor : ExtractorApi() {
             ?: return null
         JSONObject(VixScript.toJson(script))
     }.getOrNull()
-}
-
-/**
- * Le assegnazioni `window.x = {...}` del player sono JavaScript, non JSON: chiavi senza virgolette,
- * apici singoli e virgole di troppo. Qui vengono rimesse in riga per poterle leggere.
- */
-internal object VixScript {
-
-    private val assignment = Regex("""window\.(\w+)\s*=""")
-
-    fun toJson(script: String): String {
-        val values = assignment.split(script).drop(1)
-        val keys = assignment.findAll(script).map { it.groupValues[1] }.toList()
-        val entries = keys.zip(values).map { (key, value) ->
-            val cleaned = value
-                .replace(";", "")
-                .replace(Regex("""(\{|\[|,)\s*(\w+)\s*:"""), "$1 \"$2\":")
-                .replace(Regex(""",(\s*[}\]])"""), "$1")
-                .trim()
-            "\"$key\": $cleaned"
-        }
-        return "{\n${entries.joinToString(",\n")}\n}".replace("'", "\"")
-    }
 }

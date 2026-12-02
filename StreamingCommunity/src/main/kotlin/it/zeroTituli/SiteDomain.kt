@@ -21,19 +21,30 @@ import org.jsoup.Jsoup
  *    comunque l'`app_url` corrente e dal 09/2026 è una copia completa del sito: se il dominio
  *    dichiarato non risponde si usa lui.
  *
- * Gli annunci sul canale Telegram sono la stessa informazione ma non sono leggibili da qui: il
- * canale è a inviti, quindi niente `t.me/s/...` da scaricare.
+ * Il primo posto da cui partire però è la pagina telegra.ph dove i gestori scrivono sempre
+ * l'ultimo link funzionante ([TELEGRAPH_PAGE]): è la stessa informazione degli annunci sul canale
+ * Telegram (che è a inviti, quindi non leggibile da qui) ma pubblica, e arriva anche quando tutti
+ * i domini vecchi sono già spenti. Si legge dall'API di telegra.ph, che risponde in JSON; se non
+ * risponde si legge la pagina. Il link trovato passa comunque dal controllo dei props come gli
+ * altri, quindi una pagina modificata male non può portare fuori strada.
  */
 object SiteDomain {
 
-    const val DEFAULT_ROOT = "https://streamingcommunityz.photos/"
-    const val DEFAULT_CDN = "https://cdn.streamingcommunityz.photos"
+    const val DEFAULT_ROOT = "https://streamingcommunityz.racing/"
+    const val DEFAULT_CDN = "https://cdn.streamingcommunityz.racing"
+
+    /** La pagina dove viene pubblicato sempre l'ultimo link funzionante. */
+    private const val TELEGRAPH_PATH = "Link-Aggiornato-StreamingCommunity-09-29"
+    const val TELEGRAPH_PAGE = "https://telegra.ph/$TELEGRAPH_PATH"
+    private const val TELEGRAPH_API =
+        "https://api.telegra.ph/getPage/$TELEGRAPH_PATH?return_content=true"
 
     /**
      * Domini da cui partire, in ordine di probabilità. `streamingunity.*` sta in alto apposta:
      * regge più a lungo degli altri e dichiara comunque qual è l'indirizzo buono.
      */
     private val seeds = listOf(
+        "streamingcommunityz.racing",
         "streamingcommunityz.photos",
         "streamingunity.win",
         "streamingcommunityz.support",
@@ -112,7 +123,12 @@ object SiteDomain {
     }
 
     private suspend fun discover(preferred: String): Site? {
-        val hosts = (listOfNotNull(hostOf(preferred)) + seeds).distinct()
+        val fromTelegraph = telegraphLinks()
+        fromTelegraph.forEach { url ->
+            probe(url, 0)?.let { return it }
+        }
+        val tried = fromTelegraph.mapNotNull { hostOf(it) }.toSet()
+        val hosts = (listOfNotNull(hostOf(preferred)) + seeds).distinct() - tried
         hosts.forEach { host ->
             probe("https://$host/", 0)?.let { return it }
         }
@@ -155,6 +171,31 @@ object SiteDomain {
 
         return Site(root, cdn)
     }
+
+    /**
+     * I link della pagina telegra.ph, già ridotti alla radice. Si tengono solo quelli che sembrano
+     * del sito (`streamingcommunity*`, `streamingunity*`): la pagina può contenere anche altro.
+     */
+    private suspend fun telegraphLinks(): List<String> {
+        val hrefs = runCatching {
+            val json = app.get(TELEGRAPH_API, headers = mapOf("User-Agent" to ua), timeout = 15).text
+            telegraphHrefRegex.findAll(json).map { it.groupValues[1].replace("\\/", "/") }.toList()
+        }.getOrNull().orEmpty().ifEmpty {
+            runCatching {
+                app.get(TELEGRAPH_PAGE, headers = mapOf("User-Agent" to ua), timeout = 15)
+                    .document.select("article a[href]").map { it.attr("href") }
+            }.getOrNull().orEmpty()
+        }
+        return hrefs
+            .mapNotNull { normalize(it) }
+            .filter { url ->
+                val host = hostOf(url).orEmpty()
+                host.contains("streamingcommunity") || host.contains("streamingunity")
+            }
+            .distinct()
+    }
+
+    private val telegraphHrefRegex = Regex(""""href"\s*:\s*"([^"]+)"""")
 
     private fun hostOf(url: String): String? = runCatching { url.toHttpUrl().host }.getOrNull()
 }

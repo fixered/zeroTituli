@@ -8,5 +8,6 @@ include(
     "FCTV33",
     "StreamingCommunity",
     "MediasetInfinity",
-    "AnimeUnity"
+    "AnimeUnity",
+    "VixSrc"
 )
