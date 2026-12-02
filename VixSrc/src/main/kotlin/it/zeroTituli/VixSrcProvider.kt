@@ -207,7 +207,7 @@ class VixSrcProvider : MainAPI() {
 
     // ============= TMDB =============
 
-    private suspend inline fun <reified T> tmdb(path: String, params: Map<String, String> = emptyMap()): T? =
+    private suspend inline fun <reified T : Any> tmdb(path: String, params: Map<String, String> = emptyMap()): T? =
         runCatching {
             val text = app.get(
                 "$TMDB_API/$path",
